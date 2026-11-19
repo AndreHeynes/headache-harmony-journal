@@ -3,10 +3,13 @@ import { Card, CardContent, CardFooter, CardHeader, CardTitle, CardDescription }
 import { SignUpForm } from "@/components/SignUpForm";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
+import { Helmet } from "react-helmet";
 import { APP_CONFIG } from "@/config/appConfig";
 
 const SignUp = () => {
   return (
+    <>
+    <Helmet><title>Sign up free | My Headache Experience Journal</title><meta name="description" content="Create your free headache journal account. Open beta includes 8 weeks of Premium, then the free plan continues." /></Helmet>
     <div className="min-h-screen bg-background flex flex-col items-center justify-center p-4">
       <div className="w-full max-w-md animate-fade-in">
         <div className="text-center mb-8">
@@ -59,6 +62,7 @@ const SignUp = () => {
         </Card>
       </div>
     </div>
+    </>
   );
 };
 

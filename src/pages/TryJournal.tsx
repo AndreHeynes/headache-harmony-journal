@@ -63,7 +63,10 @@ export default function TryJournal() {
   };
 
   return <div className="max-w-6xl mx-auto px-4 py-6 pb-24">
-    <Helmet><title>Try the pain map | My Headache Experience Journal</title><meta name="description" content="Try the interactive head and neck pain map before creating a headache journal account." /></Helmet>
+    <Helmet>{window.location.pathname === '/'
+      ? <title>My Headache Experience Journal — headache diary and pain map</title>
+      : <title>Try the pain map | My Headache Experience Journal</title>}
+      <meta name="description" content={window.location.pathname === '/' ? 'A free headache journal: paint where it hurts on a head and neck map, log triggers and treatments, and get a doctor-ready report.' : 'Try the interactive head and neck pain map free, no account needed, before starting your headache journal.'} /></Helmet>
     <PublicPageHeader />
     <div className="mb-6"><p className="text-primary text-sm mb-2">No account needed</p><h1 className="text-3xl font-semibold">My Headache Experience Journal</h1><p className="text-muted-foreground mt-2">Your pain map</p></div>
     <div className="grid md:grid-cols-2 gap-8">
