@@ -13,6 +13,7 @@ import {
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
+import { needsAnswer, readChoice, saveChoices } from "@/lib/consent";
 
 type CookieSettings = {
   necessary: boolean;
@@ -32,17 +33,28 @@ export function CookieConsentBanner() {
     marketing: false,
   });
 
+  const gpc = typeof navigator !== "undefined" && (navigator as unknown as { globalPrivacyControl?: boolean }).globalPrivacyControl === true;
+
   useEffect(() => {
-    // Check if user has already consented
-    const consent = localStorage.getItem('cookie-consent');
-    if (!consent) {
-      // Show banner after a short delay for better UX
-      const timer = setTimeout(() => {
-        setShowBanner(true);
-      }, 1000);
-      return () => clearTimeout(timer);
-    }
+    // Ask only where consent is required and an answer is missing or has expired
+    let active = true;
+    void needsAnswer(["analytics", "advertising"]).then((ask) => { if (active && ask) setShowBanner(true); });
+    return () => { active = false; };
   }, []);
+
+  useEffect(() => {
+    // Open settings showing the choices already saved
+    if (!showSettingsDialog) return;
+    setCookieSettings((current) => ({
+      ...current,
+      analytics: readChoice("analytics") === "granted",
+      marketing: readChoice("advertising") === "granted",
+    }));
+  }, [showSettingsDialog]);
+
+  const handleRejectAll = () => {
+    saveCookieSettings({ necessary: true, preferences: false, analytics: false, marketing: false });
+  };
 
   const handleAcceptAll = () => {
     const settings = {
@@ -65,8 +77,11 @@ export function CookieConsentBanner() {
     setShowBanner(false);
     setShowSettingsDialog(false);
     
-    // Apply cookie settings logic here
-    console.log('Cookie settings saved:', settings);
+    // Apply the choice to analytics and advertising at once, in every open tab
+    saveChoices({
+      analytics: settings.analytics ? "granted" : "denied",
+      advertising: settings.marketing ? "granted" : "denied",
+    });
   };
 
   const handleOpenSettings = () => {
@@ -87,7 +102,7 @@ export function CookieConsentBanner() {
                   <h3 className="font-medium text-foreground mb-1">We Value Your Privacy</h3>
                   <p className="text-sm text-muted-foreground">
                     This site uses cookies to enhance your experience, analyze site usage, and assist with our marketing efforts. 
-                    By clicking "Accept All", you consent to our use of cookies or click "Cookie Settings" to choose your preferences.
+                    Choose "Accept All" or "Reject All", or open "Cookie Settings" to choose by purpose. This helps us improve the site and measure our advertising. See our <a href="/policy" className="underline">privacy and cookie policy</a>.
                   </p>
                 </div>
               </div>
@@ -100,6 +115,14 @@ export function CookieConsentBanner() {
                 >
                   <Settings className="h-4 w-4 mr-2" />
                   Cookie Settings
+                </Button>
+                <Button 
+                  size="sm" 
+                  onClick={handleRejectAll}
+                  className="whitespace-nowrap"
+                >
+                  <X className="h-4 w-4 mr-2" />
+                  Reject All
                 </Button>
                 <Button 
                   size="sm" 
@@ -177,7 +200,8 @@ export function CookieConsentBanner() {
                 </div>
                 <Switch 
                   id="analytics" 
-                  checked={cookieSettings.analytics}
+                  disabled={gpc}
+                  checked={!gpc && cookieSettings.analytics}
                   onCheckedChange={(checked) => 
                     setCookieSettings({...cookieSettings, analytics: checked})}
                 />
@@ -197,12 +221,15 @@ export function CookieConsentBanner() {
                 </div>
                 <Switch 
                   id="marketing" 
-                  checked={cookieSettings.marketing}
+                  disabled={gpc}
+                  checked={!gpc && cookieSettings.marketing}
                   onCheckedChange={(checked) => 
                     setCookieSettings({...cookieSettings, marketing: checked})}
                 />
               </div>
+              {gpc && <p className="text-sm text-primary mt-2">Your browser's privacy signal is on, so analytics and marketing stay off.</p>}
               <p className="text-sm text-muted-foreground mt-2">
+                Provided by Meta (Facebook and Instagram). Covers visits to our public pages and account creation only, never your journal entries.
                 These cookies may be set through our site by our advertising partners. They may 
                 be used by those companies to build a profile of your interests and show you 
                 relevant ads on other sites.
@@ -217,6 +244,12 @@ export function CookieConsentBanner() {
             >
               <X className="h-4 w-4 mr-2" />
               Cancel
+            </Button>
+            <Button 
+              variant="outline"
+              onClick={handleRejectAll}
+            >
+              Reject All
             </Button>
             <Button 
               onClick={handleAcceptSelected}

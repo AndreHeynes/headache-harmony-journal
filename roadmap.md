@@ -44,3 +44,9 @@
 - [x] Campaign counters per post at /post-results, admin-only
 - [ ] Admin role confirmed for the owner's account, then /post-results opened (blocked: owner has no account yet)
 - [ ] Fresh signup at /signup checked end-to-end: account, welcome email, landing-page sequence (blocked: needs a real signup)
+
+# Roadmap: Meta Pixel
+- [x] Journal: pixel behind the cookie choice (on by default outside consent regions, banner inside), public pages only
+- [x] Journal: CompleteRegistration (content_name journal) once after a real signup; tested in preview with Meta's script stubbed
+- [ ] Meta reports pixel 1602278094825338 as "unavailable" (also on the live main site): owner to check Events Manager
+- [ ] Program /apply SubmitApplication and main-site #beta content_name: separate projects, to be done in their own chats

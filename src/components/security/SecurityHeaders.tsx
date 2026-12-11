@@ -12,7 +12,7 @@ export const SecurityHeaders = () => {
   // Add security headers directly to the document head
   useEffect(() => {
     const metaTags = [
-      { httpEquiv: "Content-Security-Policy", content: "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https://*.supabase.co https://api.open-meteo.com" },
+      { httpEquiv: "Content-Security-Policy", content: "default-src 'self'; script-src 'self' 'unsafe-inline' https://connect.facebook.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https://*.supabase.co https://api.open-meteo.com https://www.facebook.com https://connect.facebook.net" },
       { httpEquiv: "X-Content-Type-Options", content: "nosniff" },
       { httpEquiv: "X-XSS-Protection", content: "1; mode=block" },
       { httpEquiv: "X-Frame-Options", content: "DENY" },

@@ -2,6 +2,7 @@ import { createContext, useContext, useEffect, useState, ReactNode } from 'react
 import { User, Session, AuthError } from '@supabase/supabase-js';
 import { supabase } from '@/integrations/supabase/client';
 import { trackCampaignStep } from '@/lib/campaignTracking';
+import { trackRegistration } from '@/lib/metaPixel';
 import { useNavigate } from 'react-router-dom';
 import { readTrialDraft } from '@/lib/publicExperience';
 import { isPostSigninEntryPath } from '@/lib/publicRoutes';
@@ -201,7 +202,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const signUp = async (email: string, password: string, fullName: string) => {
     const redirectUrl = `${window.location.origin}/`;
     
-    const { error } = await supabase.auth.signUp({
+    const { data, error } = await supabase.auth.signUp({
       email,
       password,
       options: {
@@ -216,6 +217,8 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     if (!error) {
       triggerEmailSequence(email, fullName);
       void trackCampaignStep('signup');
+      // An already-registered email returns a user with no identities: not a new signup.
+      if ((data?.user?.identities?.length ?? 1) > 0) void trackRegistration();
     }
     
     return { error };

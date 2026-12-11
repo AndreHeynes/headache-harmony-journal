@@ -21,6 +21,7 @@ import TestDashboard from "./pages/TestDashboard";
 import PilotTestingPrep from "./pages/PilotTestingPrep";
 import { TestGuideModal } from "./components/testing/TestGuideModal";
 import { CookieConsentBanner } from "./components/privacy/CookieConsentBanner";
+import { MetaPixel } from "./components/privacy/MetaPixel";
 import { SecurityHeaders } from "./components/security/SecurityHeaders";
 import DataExport from "./pages/DataExport";
 import ErrorBoundaryWithContext from "./components/testing/ErrorBoundary";
@@ -100,6 +101,7 @@ const App = () => {
                 <BetaFeedbackForm />
               </div>}
               <SecurityHeaders />
+              <MetaPixel />
               <TooltipProvider>
                 <Toaster />
                 <Sonner />
