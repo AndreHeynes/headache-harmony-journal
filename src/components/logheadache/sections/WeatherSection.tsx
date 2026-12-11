@@ -3,7 +3,7 @@ import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { CloudRain, Sun, RefreshCw, ThermometerIcon, MapPin, AlertTriangle, Settings } from "lucide-react";
-import { getCurrentWeather, WeatherData, isPotentialWeatherTrigger, checkLocationPermission, LocationPermissionStatus } from "@/utils/weatherApi";
+import { getCurrentWeather, WeatherData, checkLocationPermission, LocationPermissionStatus } from "@/utils/weatherApi";
 import { useTestContext } from "@/contexts/TestContext";
 import { isDemoMode } from "@/lib/demoMode";
 
@@ -77,19 +77,13 @@ export function WeatherSection({ onWeatherCapture }: WeatherSectionProps) {
         setLocationPermission('unsupported');
         setError("Your browser doesn't support location services.");
       } else {
-        setError("Failed to fetch weather data. Please try again.");
+        setError(errorMessage);
       }
       console.error("Weather fetch error:", err);
     } finally {
       setIsLoading(false);
     }
   };
-
-  useEffect(() => {
-    if (isEnabled && locationPermission !== 'denied' && locationPermission !== 'unsupported') {
-      fetchWeatherData();
-    }
-  }, [isEnabled]);
 
   // Get appropriate icon based on weather condition
   const getWeatherIcon = () => {
@@ -118,6 +112,7 @@ export function WeatherSection({ onWeatherCapture }: WeatherSectionProps) {
         <div className="flex justify-between items-center">
           <h2 className="text-lg font-medium text-foreground">Current Weather</h2>
           <Button 
+            aria-label="Refresh current weather"
             variant="ghost" 
             size="sm" 
             onClick={fetchWeatherData}
@@ -128,6 +123,14 @@ export function WeatherSection({ onWeatherCapture }: WeatherSectionProps) {
           </Button>
         </div>
         
+        <p className="text-sm text-muted-foreground">
+          Capture current temperature, humidity and atmospheric pressure for this headache entry.
+          These are local weather estimates now, not conditions at an earlier headache onset.
+        </p>
+        <p className="text-xs text-muted-foreground">
+          Weather data by <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer" className="text-primary underline">Open-Meteo</a>.
+          No separate weather app is needed. You can still use manual weather tags if capture fails.
+        </p>
         {/* Location Permission Request Notice */}
         {locationPermission === 'prompt' && !weatherData && !isLoading && (
           <Alert className="bg-primary/10 border-primary/20">
@@ -136,8 +139,8 @@ export function WeatherSection({ onWeatherCapture }: WeatherSectionProps) {
               <p className="font-medium mb-1">Location access needed</p>
               <p className="text-sm text-muted-foreground mb-2">
                 To provide accurate weather data that may correlate with your headaches, 
-                we need access to your location. Your location is only used to fetch weather 
-                data and is not stored.
+                we need access to your location. Rounded coordinates are sent to Open-Meteo
+                only when you request weather; they are not saved in your journal.
               </p>
               <Button 
                 size="sm" 
@@ -218,16 +221,17 @@ export function WeatherSection({ onWeatherCapture }: WeatherSectionProps) {
               </div>
             </div>
             
-            {isPotentialWeatherTrigger(weatherData) && (
-              <div className="mt-3 py-2 px-3 bg-yellow-50 border border-yellow-200 rounded text-sm text-yellow-700">
-                This weather pattern may trigger headaches based on common triggers.
-              </div>
-            )}
+            <p className="mt-3 text-xs text-muted-foreground">
+              Weather time: {new Date(weatherData.timestamp).toLocaleString()}. Weather alone does not establish a headache trigger.
+            </p>
           </div>
         ) : !showPermissionInfo && locationPermission !== 'prompt' && (
           <div className="text-center py-8 text-muted-foreground">
             <CloudRain className="h-10 w-10 mx-auto mb-2" />
-            <p>Loading weather data...</p>
+            <p>Weather has not been captured yet.</p>
+            <Button variant="outline" size="sm" onClick={fetchWeatherData} disabled={isLoading} className="mt-2">
+              Capture Current Weather
+            </Button>
           </div>
         )}
       </div>

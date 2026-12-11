@@ -96,7 +96,7 @@ export function CycleDataImport() {
           Import Cycle Data
         </CardTitle>
         <CardDescription className="text-sm">
-          Import menstrual cycle data from Clue, Flo, or other CSV exports
+          Upload a compatible CSV export from your cycle app. Preview it here, then choose Import to save it. This does not connect or automatically sync your app.
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">
@@ -137,6 +137,7 @@ export function CycleDataImport() {
               type="file"
               accept=".csv"
               onChange={handleInputChange}
+              aria-label="Cycle data CSV file"
               className="hidden"
             />
             
@@ -262,9 +263,10 @@ export function CycleDataImport() {
           <div>
             <p className="font-medium text-foreground mb-1">How to export your data:</p>
             <ul className="space-y-1 list-disc list-inside">
-              <li><strong>Clue:</strong> Settings → Export data → Export to CSV</li>
-              <li><strong>Flo:</strong> Profile → Privacy → Export my data</li>
-              <li><strong>Generic:</strong> CSV with columns: date, phase, flow, cycle_day</li>
+              <li>Look for Export or Download your data in your cycle app. Availability and file format depend on the app.</li>
+              <li>If the export is not CSV, convert it to a spreadsheet CSV first.</li>
+              <li><strong>Compatible columns:</strong> date (YYYY-MM-DD), phase, flow, cycle_day. A date column is required.</li>
+              <li>Choose Clue, Flo or Generic CSV above if auto-detect does not recognise your file.</li>
             </ul>
           </div>
         </div>

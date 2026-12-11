@@ -43,7 +43,7 @@ export default function LogVariables({ episodeId }: LogVariablesProps) {
   const { data: weatherData } = useQuery({
     queryKey: ['weather'],
     queryFn: fetchWeatherData,
-    enabled: true, // Enable the query by default
+    enabled: false, // Weather is captured explicitly in Step 5, never on page load
   });
 
   const handleAddVariable = (template?: VariableDefinition) => {

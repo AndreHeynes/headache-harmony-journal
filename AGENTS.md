@@ -18,3 +18,6 @@
 - Demo screens (/demo) use in-memory fictional fixtures from `src/lib/demoScenarios.ts` and never read or write the database; why: marketing captures must never touch real user data.
 - Real-screen `?demo=1` installs a tab-scoped in-memory request gateway before rendering and supplies a fictional user; every backend/function request must stay inside that adapter, with deterministic weather/cycle fixtures and no geolocation or real-session checks; why: protected production screens can be captured without accounts, network health data, or mutations.
 - `?capture=1` (`src/lib/captureMode.ts`) hides floating UI for screenshots, tab-scoped; why: clean marketing captures without changing normal use.
+
+- Live weather uses `src/utils/weatherApi.ts` with explicit user capture, rounded coordinates and validated Open-Meteo values; no random fallback; demo fixtures stay isolated. Why: health records must not contain fabricated weather.
+- Cycle CSV import reuses `CycleDataImport` in Profile and the logging cycle card. Why: one preview-and-confirm flow with no implied live sync.

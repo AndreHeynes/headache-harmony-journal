@@ -51,7 +51,7 @@ export function HealthTrackerConnectionsCard() {
           Health Tracker Connections
         </CardTitle>
         <CardDescription>
-          Connect external sleep and menstrual cycle trackers for more accurate analysis
+          Import cycle-app CSV files below. Automatic wearable syncing is still in development.
         </CardDescription>
       </CardHeader>
       <div className="mx-6 mb-4 rounded-lg border border-primary/30 bg-primary/5 p-3 flex items-center justify-between gap-3">

@@ -1,11 +1,13 @@
 import { useState, useEffect } from "react";
 import { Card } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Calendar } from "lucide-react";
+import { Calendar, Upload } from "lucide-react";
 import { Label } from "@/components/ui/label";
 import { DatePicker } from "@/components/ui/date-picker";
 import { addDays, format, differenceInDays } from "date-fns";
 import { useTestContext } from "@/contexts/TestContext";
+import { Button } from "@/components/ui/button";
+import { CycleDataImport } from "@/components/profile/CycleDataImport";
 import { isDemoMode } from "@/lib/demoMode";
 
 export interface MenstrualCycleData {
@@ -21,6 +23,7 @@ interface MenstrualCycleSectionProps {
 
 export function MenstrualCycleSection({ onCycleDataCapture }: MenstrualCycleSectionProps) {
   const [lastPeriodStartDate, setLastPeriodStartDate] = useState<Date | undefined>(() => isDemoMode() ? new Date('2026-10-30T12:00:00.000Z') : undefined);
+  const [showImport, setShowImport] = useState(false);
   const [averageCycleLength, setAverageCycleLength] = useState<number>(28);
   const { premiumFeatures } = useTestContext();
   
@@ -81,6 +84,19 @@ export function MenstrualCycleSection({ onCycleDataCapture }: MenstrualCycleSect
           <h2 className="text-lg font-medium text-white">Menstrual Cycle Tracking</h2>
         </div>
         
+        <div className="rounded-lg border border-primary/30 bg-primary/5 p-3 space-y-2">
+          <p className="text-sm font-medium text-foreground">Already tracking your cycle in another app?</p>
+          <p className="text-sm text-muted-foreground">
+            You can import a compatible CSV export from Clue, Flo or another cycle app.
+            This is a file upload, not automatic syncing. Preview the entries before you choose to save them.
+            Or keep using the manual fields below.
+          </p>
+          <Button variant="outline" onClick={() => setShowImport(!showImport)} aria-expanded={showImport} aria-controls="cycle-app-import">
+            <Upload className="h-4 w-4 mr-2" />
+            {showImport ? "Hide cycle import" : "Import cycle data from an app"}
+          </Button>
+          {showImport && <div id="cycle-app-import"><CycleDataImport /></div>}
+        </div>
         <div className="space-y-4">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div className="space-y-2">
