@@ -101,7 +101,7 @@ export function CycleDataImport() {
       </CardHeader>
       <CardContent className="space-y-4">
         {/* Format Selection */}
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3">
           <label className="text-sm text-muted-foreground">Format:</label>
           <Select value={selectedFormat} onValueChange={(v) => setSelectedFormat(v as FormatOption)}>
             <SelectTrigger className="w-40">
@@ -231,7 +231,7 @@ export function CycleDataImport() {
             )}
 
             {/* Action Buttons */}
-            <div className="flex gap-2">
+            <div className="flex flex-col gap-2 sm:flex-row">
               <Button
                 onClick={handleImport}
                 disabled={!parseResult.success || isImporting}

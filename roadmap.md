@@ -1,7 +1,7 @@
 # Roadmap: live weather and visible cycle import
 - [x] Replace generated weather with validated live weather and explicit location capture
 - [x] Keep manual cycle entry unchanged and expose the existing CSV importer beside it
-- [ ] Test weather values, failure/permission handling, and phone/desktop import visibility
+- [x] Test weather values, failure/permission handling, and phone/desktop import visibility
 
 # Roadmap: press-kit review corrections
 - [x] Correct daily sleep copy, product naming, fictional triggers and Busy medicine-use consistency
