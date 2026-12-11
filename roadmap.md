@@ -1,3 +1,8 @@
+# Roadmap: approved SEO corrections
+- [x] Add crawler rules allowing public discovery and referencing the journal sitemap
+- [x] Add a public-page sitemap generator, excluding private and noindex screens
+- [x] Verify generated XML, served files, regression tests and build checks (73 tests passed)
+
 # Roadmap: live weather and visible cycle import
 - [x] Replace generated weather with validated live weather and explicit location capture
 - [x] Keep manual cycle entry unchanged and expose the existing CSV importer beside it

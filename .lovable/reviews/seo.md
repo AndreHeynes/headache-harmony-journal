@@ -16,4 +16,4 @@
 
 Scope: the lint, HTTP and basic metadata checks are current. This review does not establish Google indexing, rankings or traffic; the full content, metadata and Search Console checks have not been scanned.
 
-If approved, corrections will add crawler rules and a sitemap for the journal's public, indexable pages, excluding private health records and administrative pages. No website changes have been made.
+Approved corrections are now in place: crawler rules and a generated sitemap listing six public, indexable pages, excluding private health records, administrative pages and noindex previews. All 73 tests passed, and the preview served valid XML and crawler rules. The table above records the original scan; correction verification awaits the next publish and scan.

@@ -5,8 +5,11 @@
   "type": "module",
   "scripts": {
     "test": "vitest run",
+    "predev": "bun scripts/generate-sitemap.mjs",
     "dev": "vite",
+    "prebuild": "bun scripts/generate-sitemap.mjs",
     "build": "vite build",
+    "prebuild:dev": "bun scripts/generate-sitemap.mjs",
     "build:dev": "vite build --mode development",
     "lint": "eslint .",
     "preview": "vite preview"

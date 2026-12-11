@@ -21,3 +21,4 @@
 
 - Live weather uses `src/utils/weatherApi.ts` with explicit user capture, rounded coordinates and validated Open-Meteo values; no random fallback; demo fixtures stay isolated. Why: health records must not contain fabricated weather.
 - Cycle CSV import reuses `CycleDataImport` in Profile and the logging cycle card. Why: one preview-and-confirm flow with no implied live sync.
+- Search discovery uses `scripts/generate-sitemap.mjs` before dev/build; keep its public indexable paths aligned with App.tsx and PUBLIC_PATHS, excluding private screens, sign-in flows and noindex pages, and omit lastmod without authoritative page-specific dates. Why: crawlers must discover public content, not patient records or previews.
