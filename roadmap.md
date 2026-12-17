@@ -45,10 +45,10 @@
 - [ ] Admin role confirmed for the owner's account, then /post-results opened (blocked: owner has no account yet)
 - [ ] Fresh signup at /signup checked end-to-end: account, welcome email, landing-page sequence (blocked: needs a real signup)
 
-# Roadmap: Meta tracking removal
+# Roadmap: Meta tracking removal and accurate privacy wording
 - [x] Meta Pixel, PageView and CompleteRegistration removed from the Journal; Meta hosts removed from the page security policy
 - [x] No server-side Meta sending found (functions, secrets, database)
-- [x] Cookie banner and policy wording no longer mention Meta
-- [ ] Publish so the live site stops loading the pixel (owner to publish)
+- [x] Published on 17 December 2026; live checks found no Meta requests
+- [x] Explain anonymous visit counts, click choices, browser storage, the required hosting cookie and the absence of advertising tags
 - [ ] Owner to confirm in Meta Events Manager: Automatic Advanced Matching and dataset review (not checkable from here)
 

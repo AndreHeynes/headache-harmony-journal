@@ -71,7 +71,7 @@ export default function Policy() {
                       <ul className="list-disc pl-6 space-y-2">
                         <li><strong>Personal Information</strong>: Name, email address, age, gender that you provide when creating an account.</li>
                         <li><strong>Health Information</strong>: Details about your headaches including pain intensity, location, symptoms, potential triggers, and medications.</li>
-                        <li><strong>Usage Data</strong>: Information about how you interact with our application, including log data, device information, and app usage statistics.</li>
+                        <li><strong>Visit Statistics</strong>: Pages visited, where visitors came from, country, browser, operating system, device type, time on page, page speed, errors and clicks. Lovable collects this anonymous visit data for us without using analytics cookies or identifying visitors.</li>
                         <li><strong>Campaign Tracking</strong>: When you arrive from a link we share on social media, we count the campaign tags in that link, the page you opened, and simple steps such as painting the pain map or creating an account — all without names, email addresses, or health details.</li>
                       </ul>
                     </AccordionContent>
@@ -109,7 +109,10 @@ export default function Policy() {
                     <AccordionContent className="text-muted-foreground">
                       <p>We do not sell your personal data. We may share your information with:</p>
                       <ul className="list-disc pl-6 space-y-2 mt-2">
-                        <li><strong>Service Providers</strong>: Third-party companies that perform services on our behalf, such as data analytics, email delivery, hosting services, and customer service.</li>
+                        <li><strong>Lovable Cloud</strong>: Provides account sign-in, application hosting and storage for your account and journal data. Your sign-in session is kept in browser storage on your device.</li>
+                        <li><strong>Lovable Visit Statistics</strong>: Receives the anonymous visit information described in the Cookie Policy. It does not receive your name, email address or the health information you enter.</li>
+                        <li><strong>Headache Recovery Email Service</strong>: After a successful signup, your name and email address are sent to the Headache Recovery website's email service so it can queue onboarding emails.</li>
+                        <li><strong>Open-Meteo</strong>: Only when you choose to capture current weather and allow location access, your browser sends coordinates rounded to about 1 km to Open-Meteo. It sends no account ID or headache data.</li>
                         <li><strong>Legal Requirements</strong>: When required by law, such as in response to a subpoena or court order.</li>
                         <li><strong>Business Transfers</strong>: If we are involved in a merger, acquisition, or sale of assets.</li>
                         <li><strong>With Your Consent</strong>: We may share information with third parties when you have given us your consent to do so.</li>
@@ -137,6 +140,7 @@ export default function Policy() {
                     <AccordionTrigger className="text-foreground hover:text-primary">Data Retention</AccordionTrigger>
                     <AccordionContent className="text-muted-foreground">
                       <p>We retain your personal data for as long as necessary to provide you with our services, comply with legal obligations, resolve disputes, and enforce our agreements. When we no longer need personal data, we securely delete or anonymize it.</p>
+                      <p className="mt-2">Lovable keeps detailed visit-statistics data for 90 days and daily summaries for one year.</p>
                     </AccordionContent>
                   </AccordionItem>
                   
@@ -164,7 +168,7 @@ export default function Policy() {
                 </Accordion>
                 
                 <div className="mt-6 text-sm text-muted-foreground">
-                  Last Updated: November 10, 2026
+                  Last Updated: December 17, 2026
                 </div>
               </div>
             )}
@@ -255,59 +259,69 @@ export default function Policy() {
                 </div>
                 
                 <p className="text-muted-foreground">
-                  This Cookie Policy explains how My Headache Experience Journal uses cookies and similar technologies 
-                  to recognize you when you visit our application. It explains what these technologies are and 
-                  why we use them, as well as your rights to control our use of them.
+                  This Cookie Policy explains the cookies and browser storage used by My Headache Experience Journal,
+                  what our visit statistics record, and the choices available to you.
                 </p>
 
                 <Accordion type="single" collapsible className="w-full">
                   <AccordionItem value="item-1" className="border-border">
-                    <AccordionTrigger className="text-foreground hover:text-primary">What Are Cookies?</AccordionTrigger>
+                    <AccordionTrigger className="text-foreground hover:text-primary">Cookies and Browser Storage</AccordionTrigger>
                     <AccordionContent className="text-muted-foreground">
-                      <p>Cookies are small data files that are placed on your computer or mobile device when you visit a website or use an application. Cookies are widely used by website and app owners in order to make their platforms work, or to work more efficiently, as well as to provide reporting information.</p>
-                      <p className="mt-2">Cookies set by us are called "first-party cookies". Cookies set by parties other than us are called "third-party cookies". Third-party cookies enable third-party features or functionality to be provided on or through our application (e.g., advertising, interactive content and analytics).</p>
+                      <p>Cookies are small data files placed on your computer or mobile device when you visit a website. Browser storage is separate storage in your browser that websites can use for sign-in sessions, settings and unfinished drafts.</p>
+                      <p className="mt-2">We distinguish these below so that browser storage used to provide the Journal is not confused with advertising or analytics cookies.</p>
                     </AccordionContent>
                   </AccordionItem>
                   
                   <AccordionItem value="item-2" className="border-border">
-                    <AccordionTrigger className="text-foreground hover:text-primary">Types of Cookies We Use</AccordionTrigger>
+                    <AccordionTrigger className="text-foreground hover:text-primary">What the Journal Uses</AccordionTrigger>
                     <AccordionContent className="text-muted-foreground">
-                      <p>We use the following types of cookies:</p>
-                      <ul className="list-disc pl-6 space-y-2 mt-2">
-                        <li><strong>Necessary Cookies</strong>: These cookies are essential for you to browse our application and use its features, such as accessing secure areas of the site. The information collected by these cookies relate to the operation of our application, for example website scripting language and security tokens to maintain secure areas of our application.</li>
-                        <li><strong>Preference Cookies</strong>: These cookies allow our application to remember choices you have made in the past, like your language preferences, or your user preferences (theme settings, font size, etc.).</li>
-                        <li><strong>Analytics Cookies</strong>: These cookies collect information about how you use our application, which pages you visited and which links you clicked on. All of the data is anonymized and cannot be used to identify you.</li>
-                        <li><strong>Marketing Cookies</strong>: The journal does not use marketing or advertising cookies, and it does not load advertising or social-media tracking tags such as the Meta Pixel. No information about your visits, your account or your journal is sent to advertising platforms.</li>
+                      <ul className="list-disc pl-6 space-y-2">
+                        <li><strong>Strictly Necessary Hosting Cookie</strong>: Our hosting provider sets one strictly necessary cookie. It makes sure every page you load comes from the same version of the site. It holds no information about you and expires within 7 days.</li>
+                        <li><strong>Sign-in and App Storage</strong>: The Journal uses browser storage for your Lovable Cloud sign-in session, security information, settings and consent choices. Unfinished public trial drafts and campaign tags are stored only for the current tab.</li>
+                        <li><strong>Visit Statistics</strong>: Lovable's analytics uses no cookies, stores nothing on your device, doesn't keep IP addresses and doesn't identify visitors.</li>
+                        <li><strong>Advertising</strong>: The Journal uses no marketing or advertising cookies and loads no advertising or social-media tracking tags. No visit, account or journal information is sent to advertising platforms.</li>
                       </ul>
                     </AccordionContent>
                   </AccordionItem>
                   
                   <AccordionItem value="item-3" className="border-border">
-                    <AccordionTrigger className="text-foreground hover:text-primary">How We Use Cookies</AccordionTrigger>
+                    <AccordionTrigger className="text-foreground hover:text-primary">Visit Statistics</AccordionTrigger>
                     <AccordionContent className="text-muted-foreground">
-                      <p>We use cookies for the following purposes:</p>
-                      <ul className="list-disc pl-6 space-y-2 mt-2">
-                        <li>To authenticate users and prevent fraudulent use of user accounts.</li>
-                        <li>To remember information about your preferences and settings.</li>
-                        <li>To understand and save your preferences for future visits.</li>
-                        <li>To track and analyze usage patterns so we can improve how our application works.</li>
-                        <li>To measure the effectiveness of our marketing campaigns.</li>
-                      </ul>
+                      <p>Lovable collects this data for us. <a href="https://lovable.dev/privacy" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">Lovable's privacy policy</a> explains how it handles it.</p>
+                      <p className="mt-2">It records the pages visited, where visitors came from, their country, browser, operating system and device type, how long they stay, how fast pages load, errors and clicks.</p>
+                      <p className="mt-2">Where we ask first, we record clicks only after you accept. Elsewhere, we record them until you say no. If your browser sends a Global Privacy Control signal, we never record them.</p>
+                      <p className="mt-2">Your choice is saved in your browser for 6 months after you reject and 12 months after you accept.</p>
+                      <p className="mt-2">We count basic visit statistics for every visitor, whatever you choose on our cookie banner: pages visited, time on page, page speed and errors. This uses no cookies and doesn't identify you.</p>
+                      <p className="mt-2">Detailed data is kept for 90 days and daily summaries for one year.</p>
                     </AccordionContent>
                   </AccordionItem>
-                  
+
                   <AccordionItem value="item-4" className="border-border">
-                    <AccordionTrigger className="text-foreground hover:text-primary">Your Choices Regarding Cookies</AccordionTrigger>
+                    <AccordionTrigger className="text-foreground hover:text-primary">Campaign Counts</AccordionTrigger>
                     <AccordionContent className="text-muted-foreground">
-                      <p>If you prefer to avoid the use of cookies on our application, you must first disable the use of cookies in your browser and then delete the cookies saved in your browser associated with this website. You may use this option for preventing the use of cookies at any time.</p>
-                      <p className="mt-2">You can control and manage cookies in various ways. Please keep in mind that removing or blocking cookies can negatively impact your user experience and parts of our application may no longer be fully accessible.</p>
-                      <p className="mt-2">Most browsers automatically accept cookies, but you can choose whether or not to accept cookies through your browser settings, often found in your browser's "Tools" or "Preferences" menu. For more information on how to modify your browser settings or how to block, manage or filter cookies can be found in your browser's help file or through sites such as: <a href="https://www.allaboutcookies.org" className="text-primary hover:underline">www.allaboutcookies.org</a>.</p>
+                      <p>When you arrive from a link containing our campaign tags, the Journal separately records the tag values, the page you opened and simple steps such as using the pain map or creating an account. These records use a random ID that lasts only for the current tab and contain no user ID, email address or health details.</p>
+                      <p className="mt-2">These counts help us understand which shared links bring visitors to the Journal. They are not sent to advertising platforms, and your cookie choice does not change them.</p>
+                    </AccordionContent>
+                  </AccordionItem>
+
+                  <AccordionItem value="item-5" className="border-border">
+                    <AccordionTrigger className="text-foreground hover:text-primary">Your Privacy Choices</AccordionTrigger>
+                    <AccordionContent className="text-muted-foreground">
+                      <p>Open Cookie Settings through the privacy button at the lower-left corner of the screen to accept or reject optional click measurement. The strictly necessary hosting cookie is not controlled by this setting.</p>
+                      <p className="mt-2">You can also manage cookies and browser storage through your browser settings. Blocking or clearing storage can sign you out and remove settings or unfinished drafts, and blocking the necessary hosting cookie may affect how the site loads.</p>
+                    </AccordionContent>
+                  </AccordionItem>
+
+                  <AccordionItem value="item-6" className="border-border">
+                    <AccordionTrigger className="text-foreground hover:text-primary">External Links</AccordionTrigger>
+                    <AccordionContent className="text-muted-foreground">
+                      <p>The footer contains ordinary links to our Facebook, Instagram and X pages. The Journal does not load tracking tags from those services.</p>
                     </AccordionContent>
                   </AccordionItem>
                 </Accordion>
                 
                 <div className="mt-6 text-sm text-muted-foreground">
-                  Last Updated: November 10, 2026
+                  Last Updated: December 17, 2026
                 </div>
               </div>
             )}
@@ -349,7 +363,7 @@ export default function Policy() {
                       <ul className="list-disc pl-6 space-y-2 mt-2">
                         <li>Account information: For as long as your account remains active, plus 30 days after account deletion</li>
                         <li>Health data: For as long as your account remains active, unless specifically deleted by you</li>
-                        <li>Usage data: 24 months from collection</li>
+                        <li>Visit statistics: detailed data for 90 days and daily summaries for one year</li>
                         <li>Communications: 24 months after your last communication with us</li>
                       </ul>
                     </AccordionContent>
@@ -388,7 +402,7 @@ export default function Policy() {
                 </Accordion>
                 
                 <div className="mt-6 text-sm text-muted-foreground">
-                  Last Updated: November 10, 2026
+                  Last Updated: December 17, 2026
                 </div>
               </div>
             )}

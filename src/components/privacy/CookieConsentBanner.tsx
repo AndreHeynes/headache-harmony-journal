@@ -101,8 +101,8 @@ export function CookieConsentBanner() {
                 <div>
                   <h3 className="font-medium text-foreground mb-1">We Value Your Privacy</h3>
                   <p className="text-sm text-muted-foreground">
-                    This site uses cookies to enhance your experience and analyze site usage. 
-                    Choose "Accept All" or "Reject All", or open "Cookie Settings" to choose by purpose. See our <a href="/policy" className="underline">privacy and cookie policy</a>.
+                    We count visits without identifying you. If you accept, we also measure clicks. This helps us improve the site.
+                    The Journal uses no advertising or social-media tracking tags. Choose "Accept All" or "Reject All", or open "Cookie Settings" to choose by purpose. See our <a href="/policy" className="underline">privacy and cookie policy</a>.
                   </p>
                 </div>
               </div>
@@ -144,10 +144,10 @@ export function CookieConsentBanner() {
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
               <Cookie className="h-5 w-5" />
-              Cookie Preferences
+              Privacy and Cookie Settings
             </DialogTitle>
             <DialogDescription>
-              Manage your cookie preferences for this site
+              Choose whether we may measure clicks in addition to basic visit counts.
             </DialogDescription>
           </DialogHeader>
           
@@ -162,22 +162,23 @@ export function CookieConsentBanner() {
             <TabsContent value="necessary" className="border rounded-md p-4 mt-2">
               <div className="flex items-center justify-between mb-2">
                 <div>
-                  <h4 className="font-medium">Necessary Cookies</h4>
-                  <p className="text-muted-foreground text-sm">Required for the website to function properly</p>
+                  <h4 className="font-medium">Necessary Storage</h4>
+                  <p className="text-muted-foreground text-sm">Required for the website and its features to work</p>
                 </div>
                 <Switch disabled checked id="necessary" />
               </div>
               <p className="text-sm text-muted-foreground mt-2">
-                These cookies are essential for the website to function properly and cannot be disabled.
-                They include cookies for security, authentication, and remembering your preferences.
+                One strictly necessary hosting cookie keeps each page on the same version of the site.
+                The Journal also uses browser storage for sign-in sessions, settings, consent choices and drafts.
+                These support the features you use and cannot be switched off here.
               </p>
             </TabsContent>
             
             <TabsContent value="preferences" className="border rounded-md p-4 mt-2">
               <div className="flex items-center justify-between mb-2">
                 <div>
-                  <h4 className="font-medium">Preference Cookies</h4>
-                  <p className="text-muted-foreground text-sm">Remember your settings and preferences</p>
+                  <h4 className="font-medium">App Preferences</h4>
+                  <p className="text-muted-foreground text-sm">Settings saved in this browser</p>
                 </div>
                 <Switch 
                   id="preferences" 
@@ -187,16 +188,16 @@ export function CookieConsentBanner() {
                 />
               </div>
               <p className="text-sm text-muted-foreground mt-2">
-                These cookies allow the website to remember choices you make and provide enhanced, 
-                personalized features, such as your language preferences and display settings.
+                The Journal stores some settings, consent answers and unfinished public drafts in your browser.
+                This switch records your preference only; it does not enable an extra service or tracker.
               </p>
             </TabsContent>
             
             <TabsContent value="analytics" className="border rounded-md p-4 mt-2">
               <div className="flex items-center justify-between mb-2">
                 <div>
-                  <h4 className="font-medium">Analytics Cookies</h4>
-                  <p className="text-muted-foreground text-sm">Help us understand how you use our site</p>
+                  <h4 className="font-medium">Visit Statistics</h4>
+                  <p className="text-muted-foreground text-sm">Analytics, provided by Lovable</p>
                 </div>
                 <Switch 
                   id="analytics" 
@@ -207,16 +208,16 @@ export function CookieConsentBanner() {
                 />
               </div>
               <p className="text-sm text-muted-foreground mt-2">
-                These cookies collect information about how you use our website, which pages you 
-                visited and which links you clicked on. All of the data is anonymized and cannot 
-                be used to identify you.
+                We count visits without identifying you. If you accept, we also measure clicks.
+                Basic visit statistics are counted for every visitor, whatever you choose here.
+                Your choice is saved for 6 months after you reject and 12 months after you accept.
               </p>
             </TabsContent>
             
             <TabsContent value="marketing" className="border rounded-md p-4 mt-2">
               <div className="flex items-center justify-between mb-2">
                 <div>
-                  <h4 className="font-medium">Marketing Cookies</h4>
+                  <h4 className="font-medium">Advertising</h4>
                   <p className="text-muted-foreground text-sm">Not currently used by the journal</p>
                 </div>
                 <Switch 
@@ -227,11 +228,11 @@ export function CookieConsentBanner() {
                     setCookieSettings({...cookieSettings, marketing: checked})}
                 />
               </div>
-              {gpc && <p className="text-sm text-primary mt-2">Your browser's privacy signal is on, so analytics and marketing stay off.</p>}
+              {gpc && <p className="text-sm text-primary mt-2">Your browser's privacy signal is on, so click measurement is off and advertising choices cannot be enabled.</p>}
               <p className="text-sm text-muted-foreground mt-2">
-                The journal does not load any advertising or social-media tracking tags, and nothing 
-                is sent to advertising platforms. Your choice here is saved, but there is currently 
-                nothing for it to switch on.
+                The Journal does not load advertising or social-media tracking tags, and no visit,
+                account or journal information is sent to advertising platforms. Your choice here is saved,
+                but there is currently nothing for it to switch on.
               </p>
             </TabsContent>
           </Tabs>
