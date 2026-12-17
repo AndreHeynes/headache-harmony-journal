@@ -101,8 +101,8 @@ export function CookieConsentBanner() {
                 <div>
                   <h3 className="font-medium text-foreground mb-1">We Value Your Privacy</h3>
                   <p className="text-sm text-muted-foreground">
-                    This site uses cookies to enhance your experience, analyze site usage, and assist with our marketing efforts. 
-                    Choose "Accept All" or "Reject All", or open "Cookie Settings" to choose by purpose. This helps us improve the site and measure our advertising. See our <a href="/policy" className="underline">privacy and cookie policy</a>.
+                    This site uses cookies to enhance your experience and analyze site usage. 
+                    Choose "Accept All" or "Reject All", or open "Cookie Settings" to choose by purpose. See our <a href="/policy" className="underline">privacy and cookie policy</a>.
                   </p>
                 </div>
               </div>
@@ -217,7 +217,7 @@ export function CookieConsentBanner() {
               <div className="flex items-center justify-between mb-2">
                 <div>
                   <h4 className="font-medium">Marketing Cookies</h4>
-                  <p className="text-muted-foreground text-sm">Used for advertising and personalized content</p>
+                  <p className="text-muted-foreground text-sm">Not currently used by the journal</p>
                 </div>
                 <Switch 
                   id="marketing" 
@@ -229,10 +229,9 @@ export function CookieConsentBanner() {
               </div>
               {gpc && <p className="text-sm text-primary mt-2">Your browser's privacy signal is on, so analytics and marketing stay off.</p>}
               <p className="text-sm text-muted-foreground mt-2">
-                Provided by Meta (Facebook and Instagram). Covers visits to our public pages and account creation only, never your journal entries.
-                These cookies may be set through our site by our advertising partners. They may 
-                be used by those companies to build a profile of your interests and show you 
-                relevant ads on other sites.
+                The journal does not load any advertising or social-media tracking tags, and nothing 
+                is sent to advertising platforms. Your choice here is saved, but there is currently 
+                nothing for it to switch on.
               </p>
             </TabsContent>
           </Tabs>

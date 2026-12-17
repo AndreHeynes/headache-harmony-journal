@@ -45,8 +45,10 @@
 - [ ] Admin role confirmed for the owner's account, then /post-results opened (blocked: owner has no account yet)
 - [ ] Fresh signup at /signup checked end-to-end: account, welcome email, landing-page sequence (blocked: needs a real signup)
 
-# Roadmap: Meta Pixel
-- [x] Journal: pixel behind the cookie choice (on by default outside consent regions, banner inside), public pages only
-- [x] Journal: CompleteRegistration (content_name journal) once after a real signup; tested in preview with Meta's script stubbed
-- [ ] Meta reports pixel 1602278094825338 as "unavailable" (also on the live main site): owner to check Events Manager
-- [ ] Program /apply SubmitApplication and main-site #beta content_name: separate projects, to be done in their own chats
+# Roadmap: Meta tracking removal
+- [x] Meta Pixel, PageView and CompleteRegistration removed from the Journal; Meta hosts removed from the page security policy
+- [x] No server-side Meta sending found (functions, secrets, database)
+- [x] Cookie banner and policy wording no longer mention Meta
+- [ ] Publish so the live site stops loading the pixel (owner to publish)
+- [ ] Owner to confirm in Meta Events Manager: Automatic Advanced Matching and dataset review (not checkable from here)
+

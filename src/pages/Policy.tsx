@@ -277,7 +277,7 @@ export default function Policy() {
                         <li><strong>Necessary Cookies</strong>: These cookies are essential for you to browse our application and use its features, such as accessing secure areas of the site. The information collected by these cookies relate to the operation of our application, for example website scripting language and security tokens to maintain secure areas of our application.</li>
                         <li><strong>Preference Cookies</strong>: These cookies allow our application to remember choices you have made in the past, like your language preferences, or your user preferences (theme settings, font size, etc.).</li>
                         <li><strong>Analytics Cookies</strong>: These cookies collect information about how you use our application, which pages you visited and which links you clicked on. All of the data is anonymized and cannot be used to identify you.</li>
-                        <li><strong>Marketing Cookies</strong>: We use the Meta Pixel (Meta Platforms) to measure our Facebook and Instagram advertising. When allowed, Meta receives visits to our public pages (never your journal, entries or other signed-in screens) and the fact that an account was created, together with your browser and device details and Meta's own cookies. No name, email or health information is sent. In the EU/EEA, UK, Switzerland and Canada this is off until you accept it; elsewhere it is on unless you turn it off. You can change your choice at any time with the cookie button at the bottom left of any page, and a browser Global Privacy Control signal is treated as a refusal.</li>
+                        <li><strong>Marketing Cookies</strong>: The journal does not use marketing or advertising cookies, and it does not load advertising or social-media tracking tags such as the Meta Pixel. No information about your visits, your account or your journal is sent to advertising platforms.</li>
                       </ul>
                     </AccordionContent>
                   </AccordionItem>
@@ -291,7 +291,6 @@ export default function Policy() {
                         <li>To remember information about your preferences and settings.</li>
                         <li>To understand and save your preferences for future visits.</li>
                         <li>To track and analyze usage patterns so we can improve how our application works.</li>
-                        <li>To customize content and advertisements based on your interests.</li>
                         <li>To measure the effectiveness of our marketing campaigns.</li>
                       </ul>
                     </AccordionContent>
